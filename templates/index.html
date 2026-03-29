@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traffic Sign Recognition</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 { color: #2d3748; margin-bottom: 8px; font-size: 1.6rem; }
+    p.subtitle { color: #718096; margin-bottom: 28px; font-size: 0.95rem; }
+    .upload-area {
+      border: 2px dashed #cbd5e0;
+      border-radius: 8px;
+      padding: 30px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .upload-area:hover { border-color: #4299e1; }
+    input[type="file"] { display: none; }
+    label.file-label {
+      display: inline-block;
+      background: #ebf8ff;
+      color: #2b6cb0;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    #file-name { color: #718096; font-size: 0.9rem; }
+    button[type="submit"] {
+      background: #3182ce;
+      color: #fff;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    button[type="submit"]:hover { background: #2b6cb0; }
+    {% if error %}
+    .error { color: #e53e3e; margin-top: 16px; font-size: 0.9rem; }
+    {% endif %}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🚦 Traffic Sign Recognition</h1>
+    <p class="subtitle">Upload a traffic sign image to identify it using deep learning.</p>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+      <div class="upload-area" onclick="document.getElementById('file-input').click()">
+        <label class="file-label" for="file-input">Choose Image</label>
+        <input type="file" id="file-input" name="file" accept=".jpg,.jpeg,.png,.bmp"
+               onchange="document.getElementById('file-name').textContent = this.files[0]?.name || 'No file chosen'" />
+        <p id="file-name">No file chosen</p>
+      </div>
+      <button type="submit">Predict Sign</button>
+    </form>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+  </div>
+</body>
+</html>

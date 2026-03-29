@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prediction Result</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 { color: #2d3748; margin-bottom: 24px; font-size: 1.6rem; }
+    .sign-img {
+      max-width: 200px;
+      max-height: 200px;
+      border-radius: 8px;
+      border: 2px solid #e2e8f0;
+      margin-bottom: 24px;
+      object-fit: contain;
+    }
+    .result-box {
+      background: #ebf8ff;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .label { font-size: 1.3rem; font-weight: 700; color: #2b6cb0; margin-bottom: 8px; }
+    .confidence { font-size: 1rem; color: #4a5568; }
+    .confidence span { font-weight: 600; color: #276749; }
+    a.back-btn {
+      display: inline-block;
+      background: #3182ce;
+      color: #fff;
+      padding: 10px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    a.back-btn:hover { background: #2b6cb0; }
+    {% if error %}
+    .error { color: #e53e3e; margin-bottom: 16px; font-size: 0.95rem; }
+    {% endif %}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🚦 Prediction Result</h1>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% else %}
+    <img class="sign-img" src="data:image/jpeg;base64,{{ image_data }}" alt="Uploaded traffic sign" />
+    <div class="result-box">
+      <p class="label">{{ label }}</p>
+      <p class="confidence">Confidence: <span>{{ confidence }}</span></p>
+    </div>
+    {% endif %}
+
+    <a class="back-btn" href="/">Try Another Image</a>
+  </div>
+</body>
+</html>

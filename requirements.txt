@@ -1,0 +1,10 @@
+tensorflow>=2.12
+numpy>=1.23
+Pillow>=9.0
+opencv-python>=4.7
+flask>=2.3
+matplotlib>=3.7
+seaborn>=0.12
+scikit-learn>=1.2
+pytest>=7.3
+hypothesis>=6.75
